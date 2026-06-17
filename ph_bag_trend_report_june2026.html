@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>菲律宾女包市场月度趋势报告 · June 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1917;
+    --ink2: #4a4845;
+    --ink3: #888680;
+    --surf: #ffffff;
+    --surf2: #f5f4f1;
+    --surf3: #edecea;
+    --line: #e0dedd;
+    --line2: #ccc9c6;
+    --red: #c8391a;
+    --red-bg: #fdf0ec;
+    --green: #2d7a4f;
+    --green-bg: #edf7f1;
+    --amber: #b5640c;
+    --amber-bg: #fdf4e7;
+    --blue: #1a5fa8;
+    --blue-bg: #edf3fb;
+    --purple: #5b3ea8;
+    --purple-bg: #f2eefb;
+    --radius: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #f2f1ee;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* ── Layout ── */
+  .page-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    background: var(--ink);
+    color: #e8e6e1;
+    padding: 10px 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: .04em;
+  }
+  .topbar-brand { font-weight: 600; letter-spacing: .08em; }
+  .topbar-date { color: #888680; }
+
+  /* ── Report header ── */
+  .rpt-header {
+    background: var(--surf);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 28px 22px;
+    margin-bottom: 20px;
+  }
+  .rpt-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .rpt-title {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .rpt-sub {
+    font-size: 13px;
+    color: var(--ink3);
+    margin-bottom: 16px;
+  }
+  .rpt-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 0.5px solid var(--line);
+  }
+  .meta-chip {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 0.5px solid var(--line2);
+    color: var(--ink3);
+    background: var(--surf2);
+  }
+
+  /* ── Nav tabs ── */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #f2f1ee;
+    padding: 8px 0;
+  }
+  .nav-tab {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--line2);
+    color: var(--ink3);
+    background: var(--surf);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { border-color: var(--ink3); color: var(--ink2); }
+
+  /* ── Section ── */
+  .section {
+    background: var(--surf);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 24px 20px;
+    margin-bottom: 16px;
+  }
+  .sec-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -.01em;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .sub-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin: 16px 0 8px;
+  }
+
+  /* ── KPI grid ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--surf2);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 14px 12px;
+  }
+  .kpi-val { font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; }
+  .kpi-lbl { font-size: 11px; color: var(--ink3); margin-top: 3px; line-height: 1.4; }
+  .kpi-delta { font-size: 11px; margin-top: 5px; font-weight: 600; }
+  .up { color: var(--green); }
+  .dn { color: var(--red); }
+
+  /* ── Bar chart ── */
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .bar-label { font-size: 12px; color: var(--ink2); width: 140px; flex-shrink: 0; text-align: right; }
+  .bar-track { flex: 1; background: var(--surf2); border-radius: 4px; height: 20px; }
+  .bar-fill {
+    height: 100%; border-radius: 4px;
+    display: flex; align-items: center; padding-left: 8px;
+    transition: width .6s ease;
+  }
+  .bar-fill span { font-size: 11px; font-weight: 500; color: #fff; white-space: nowrap; }
+  .bar-red    { background: var(--red); }
+  .bar-amber  { background: var(--amber); }
+  .bar-green  { background: var(--green); }
+  .bar-blue   { background: var(--blue); }
+  .bar-muted  { background: var(--ink3); }
+
+  /* ── Cards grid ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--surf2);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 14px 12px;
+  }
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .card-body { font-size: 12px; color: var(--ink2); line-height: 1.7; }
+
+  /* ── Pills ── */
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .pill {
+    font-size: 11px; padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--surf); border: 0.5px solid var(--line);
+    color: var(--ink3);
+  }
+
+  /* ── Signal chips ── */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .chip {
+    font-size: 12px; padding: 4px 12px;
+    border-radius: 20px; border: 0.5px solid var(--line);
+    background: var(--surf); color: var(--ink2);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .chip.hot  { background: var(--red-bg);    border-color: var(--red);    color: var(--red); }
+  .chip.rise { background: var(--green-bg);  border-color: var(--green);  color: var(--green); }
+  .chip.warm { background: var(--amber-bg);  border-color: var(--amber);  color: var(--amber); }
+  .chip.cool { background: var(--surf3);     border-color: var(--line2);  color: var(--ink3); }
+
+  /* ── Price bands ── */
+  .price-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .price-band {
+    flex: 1; min-width: 100px;
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 10px; text-align: center;
+    background: var(--surf2);
+  }
+  .price-band.hot { border-color: var(--red); background: var(--red-bg); }
+  .price-amount { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .price-seg { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+  .price-heat { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-top: 6px; display: inline-block; }
+  .heat-hot  { background: var(--red);    color: #fff; }
+  .heat-warm { background: var(--amber);  color: #fff; }
+  .heat-cool { background: var(--surf3);  color: var(--ink3); border: 0.5px solid var(--line2); }
+
+  /* ── Table ── */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 560px; }
+  th {
+    text-align: left; padding: 7px 10px;
+    border-bottom: 1px solid var(--line2);
+    color: var(--ink3); font-weight: 600;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+  }
+  td { padding: 9px 10px; border-bottom: 0.5px solid var(--line); color: var(--ink2); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: var(--ink); font-weight: 500; }
+  .tier { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+  .tier-a { background: var(--red-bg);    color: var(--red);    border: 0.5px solid var(--red); }
+  .tier-b { background: var(--amber-bg);  color: var(--amber);  border: 0.5px solid var(--amber); }
+  .tier-c { background: var(--blue-bg);   color: var(--blue);   border: 0.5px solid var(--blue); }
+
+  /* ── News cards ── */
+  .news-card {
+    background: var(--surf2);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex; gap: 14px;
+    margin-bottom: 10px;
+    transition: border-color .15s;
+  }
+  .news-card:hover { border-color: var(--line2); }
+  .news-icon {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; margin-top: 1px;
+  }
+  .news-tag { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .news-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; line-height: 1.45; }
+  .news-desc { font-size: 12px; color: var(--ink2); line-height: 1.7; }
+  .news-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .news-link {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+    border: 0.5px solid var(--line2);
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-bg);
+    transition: opacity .15s;
+  }
+  .news-link:hover { opacity: .75; }
+
+  /* ── Legend ── */
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--ink3); margin-bottom: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 2px; }
+
+  /* ── Data note ── */
+  .data-note {
+    background: var(--surf2); border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 12px; color: var(--ink3); line-height: 1.7;
+    margin-top: 16px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    font-size: 12px; color: var(--ink3);
+    padding-top: 24px;
+    border-top: 0.5px solid var(--line);
+    margin-top: 8px;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .rpt-title { font-size: 20px; }
+    .bar-label { width: 100px; font-size: 11px; }
+    .section { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <span class="topbar-brand">PH BAG MARKET INTELLIGENCE</span>
+  <span class="topbar-date">June 2026 · Monthly Report</span>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Report header -->
+  <div class="rpt-header">
+    <div class="rpt-eyebrow">Monthly Trend Report · Philippines</div>
+    <div class="rpt-title">菲律宾女包市场<br>月度趋势报告</div>
+    <div class="rpt-sub">数据周期：2026年6月 &nbsp;·&nbsp; 综合分析：Google Trends / TikTok / Shopee / Euromonitor / 媒体监测</div>
+    <div class="rpt-meta">
+      <span class="meta-chip">📊 Google Trends 菲律宾区</span>
+      <span class="meta-chip">🛒 Shopee PH + TikTok Shop</span>
+      <span class="meta-chip">📰 Vogue PH · Preview · Cosmo</span>
+      <span class="meta-chip">🔍 Euromonitor 行业报告</span>
+      <span class="meta-chip">📲 TikTok KOL 内容分析</span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav-tabs">
+    <a class="nav-tab" href="#part1">第一部分 · 市场数据</a>
+    <a class="nav-tab" href="#part2">第二部分 · 趋势信号</a>
+    <a class="nav-tab" href="#part3">第三部分 · 最新资讯</a>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       PART 1 · MARKET DATA
+  ══════════════════════════════════ -->
+  <div class="section" id="part1">
+    <div class="sec-eyebrow">第一部分</div>
+    <div class="sec-title">市场整体数据走势</div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">$20.8B</div>
+        <div class="kpi-lbl">2026年箱包市场预测规模（全渠道）</div>
+        <div class="kpi-delta up">▲ 非奢侈品占72%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">$889M</div>
+        <div class="kpi-lbl">电商包袋2024年实际规模</div>
+        <div class="kpi-delta up">▲ 预测增速 15–20%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">4.7%</div>
+        <div class="kpi-lbl">市场CAGR（Gen Z驱动）</div>
+        <div class="kpi-delta up">▲ 环保+个性化双引擎</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">PHP 744B</div>
+        <div class="kpi-lbl">2025年服装零售总额</div>
+        <div class="kpi-delta up">▲ 同比+8%（Euromonitor）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">7%</div>
+        <div class="kpi-lbl">服装市场CAGR 2026–2035</div>
+        <div class="kpi-delta up">▲ 目标 $17.55B（2035）</div>
+      </div>
+    </div>
+
+    <div class="sub-label">Google Trends 热搜词排名（菲律宾，2026年5–6月，相对指数 0–100）</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>强势上升 ≥50%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>温和上升 1–49%</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--ink3)"></div>退热 / 下降</div>
+    </div>
+
+    <div class="bar-row"><div class="bar-label">tote bag</div><div class="bar-track"><div class="bar-fill bar-red" style="width:100%"><span>100 &nbsp;·&nbsp; 稳居搜索榜首</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">sling bag</div><div class="bar-track"><div class="bar-fill bar-amber" style="width:61%"><span>61 &nbsp;·&nbsp; +15%</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">elite bag</div><div class="bar-track"><div class="bar-fill bar-red" style="width:55%"><span>55 &nbsp;·&nbsp; +90% 🔥</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">coach bag</div><div class="bar-track"><div class="bar-fill bar-amber" style="width:53%"><span>53 &nbsp;·&nbsp; 持平</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">shoulder bag</div><div class="bar-track"><div class="bar-fill bar-amber" style="width:49%"><span>49 &nbsp;·&nbsp; +8%</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">CLN tote bag</div><div class="bar-track"><div class="bar-fill bar-red" style="width:42%"><span>42 &nbsp;·&nbsp; +80%</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">lunch bag</div><div class="bar-track"><div class="bar-fill bar-red" style="width:38%"><span>38 &nbsp;·&nbsp; +70%</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Uniqlo bag</div><div class="bar-track"><div class="bar-fill bar-red" style="width:35%"><span>⚡ Breakout &nbsp;·&nbsp; 促销驱动</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Hawk bag</div><div class="bar-track"><div class="bar-fill bar-red" style="width:30%"><span>+80%</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">insulated bag</div><div class="bar-track"><div class="bar-fill bar-amber" style="width:28%"><span>+60%</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Chanel bag</div><div class="bar-track"><div class="bar-fill bar-muted" style="width:22%"><span>-10% ▼ 退热</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">belt bag</div><div class="bar-track"><div class="bar-fill bar-muted" style="width:16%"><span>-20% ▼ 退热</span></div></div></div>
+
+    <div class="sub-label" style="margin-top:20px">市场结构关键判断</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:var(--red)"></div><div class="card-title">电商渠道格局</div></div>
+        <div class="card-body">Shopee PH 仍为最大平台，TikTok Shop 快速扩张。6.6 大促（6月1–6日）为上半年最大流量节点。移动端优先 + 数字钱包是核心增长引擎。Lazada 在官方品牌店仍有优势。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:var(--green)"></div><div class="card-title">消费结构两极化</div></div>
+        <div class="card-body">大众本土品牌（CLN / Secosana）和国际快时尚（Uniqlo / C&K）同步强劲。中间价位中档品牌承压。奢侈品阶段性退潮，预计下半年大促前回升。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:var(--amber)"></div><div class="card-title">季节性驱动因素</div></div>
+        <div class="card-body">6月雨季驱动防水/功能包需求；Back-to-School 推动学生包/tote bag；6.6 大促产生脉冲购买；Back-to-office 常态化持续带动通勤包类别。</div>
+      </div>
+    </div>
+
+    <div class="data-note">
+      📌 <strong>数据来源：</strong>
+      <a href="https://www.euromonitor.com/apparel-and-footwear-in-the-philippines/report" target="_blank" style="color:var(--blue)">Euromonitor 菲律宾服装报告</a> ·
+      <a href="https://www.accio.com/business/trending-ph-2026-bag" target="_blank" style="color:var(--blue)">Accio PH 女包2026趋势报告</a> ·
+      <a href="https://www.expertmarketresearch.com/reports/philippines-clothing-market" target="_blank" style="color:var(--blue)">Expert Market Research 菲律宾服装市场</a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       PART 2 · TREND SIGNALS
+  ══════════════════════════════════ -->
+  <div class="section" id="part2">
+    <div class="sec-eyebrow">第二部分</div>
+    <div class="sec-title">热门关键词 · 颜色 · 材质 · 品牌 · 价格 · KOL推荐</div>
+
+    <!-- Keywords -->
+    <div class="sub-label">关键词热度信号</div>
+    <div class="chip-row">
+      <div class="chip hot">⚡ Breakout: Uniqlo bag</div>
+      <div class="chip hot">↑ tote bag（搜索第一）</div>
+      <div class="chip hot">↑ elite bag +90%</div>
+      <div class="chip hot">↑ Hawk bag +80%</div>
+      <div class="chip hot">↑ CLN tote +80%</div>
+      <div class="chip hot">↑ lunch bag +70%</div>
+      <div class="chip rise">↑ insulated bag +60%</div>
+      <div class="chip rise">↑ go bag +30%</div>
+      <div class="chip rise">↑ sling bag +15%</div>
+      <div class="chip warm">→ shoulder bag +8%</div>
+      <div class="chip warm">→ coach bag 持平</div>
+      <div class="chip cool">↓ Chanel bag -10%</div>
+      <div class="chip cool">↓ LV bag -10%</div>
+      <div class="chip cool">↓ belt bag -20%</div>
+      <div class="chip cool">↓ Hermes -20%</div>
+    </div>
+
+    <!-- Color trends -->
+    <div class="sub-label">颜色趋势（媒体报道 + TikTok内容综合分析）</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:#c8391a"></div><div class="card-title">红色系 — 本月最热</div></div>
+        <div class="card-body">CLN 红色系（Cherry Red / Carmine）库存告急，TikTok 出现大量"DM 我保留"内容，是本月最强社媒颜色信号。适合限量 / 冲动购买策略。</div>
+        <div class="pills"><span class="pill">Cherry Red</span><span class="pill">Carmine</span><span class="pill">Berry</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:#b5640c"></div><div class="card-title">大地色系 — 稳定主力</div></div>
+        <div class="card-body">Taupe / Cognac / Caramel 全线稳健，Lomafe Fien 包 Taupe 色持续热卖，是轻奢感平替首选色，适合常规备货。</div>
+        <div class="pills"><span class="pill">Taupe</span><span class="pill">Cognac</span><span class="pill">Caramel</span><span class="pill">Sand</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:#1a5fa8"></div><div class="card-title">宝石蓝 / 墨绿 — 上升中</div></div>
+        <div class="card-body">Lomafe Pli Pochette Saphir（宝蓝）受媒体推荐，Pinterest 同步出现 forest green，预计 Q3 在轻奢圈层扩散。</div>
+        <div class="pills"><span class="pill">Saphir蓝</span><span class="pill">Forest Green</span><span class="pill">Midnight Navy</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:#888680"></div><div class="card-title">中性色 — 常青基本款</div></div>
+        <div class="card-body">黑色 / 米白 / 灰色在 tote、学生包、通勤包类别长期稳定，是走量基础底仓色，适合作为常规 SKU。</div>
+        <div class="pills"><span class="pill">Black</span><span class="pill">Off-White</span><span class="pill">Stone Gray</span></div>
+      </div>
+    </div>
+
+    <!-- Material trends -->
+    <div class="sub-label">材质趋势（2026年上升材质）</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:var(--green)"></div><div class="card-title">纯素皮革 — 最强势</div></div>
+        <div class="card-body">Marhen.J 带动韩系纯素皮革（vegan leather）热度，"高颜值 + 动物友好"接受度持续提升，适合定位年轻女性和韩系风格买家。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:var(--amber)"></div><div class="card-title">帆布 / 尼龙 — 功能主力</div></div>
+        <div class="card-body">Uniqlo tote bag 带动轻量帆布与防水尼龙需求激增，是 Back-to-School + 雨季核心材质，价格敏感型消费者首选。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:var(--purple)"></div><div class="card-title">真皮 / 半皮 — 轻奢升级</div></div>
+        <div class="card-body">Lomafe 欧式皮具推动消费者对真皮认知升级，"马里基纳制造"皮具内容在 #madeinthephilippines 标签持续发酵。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="dot" style="background:var(--blue)"></div><div class="card-title">编织 / 钩针 — 夏季补充</div></div>
+        <div class="card-body">Spotted Magazine 等可持续媒体持续推广编织包 / 草编包，适合度假风格，是环保敏感型消费者的补充品类。</div>
+      </div>
+    </div>
+
+    <!-- Brand heat -->
+    <div class="sub-label">品牌热度排名（综合搜索量 + 社媒声量）</div>
+    <div class="bar-row"><div class="bar-label">CLN Philippines</div><div class="bar-track"><div class="bar-fill bar-red" style="width:95%"><span>本土第一 · TikTok 声量最大</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Uniqlo（包袋线）</div><div class="bar-track"><div class="bar-fill bar-red" style="width:88%"><span>⚡ Breakout · 6月大促爆发</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Lomafe</div><div class="bar-track"><div class="bar-fill bar-red" style="width:78%"><span>本土轻奢新星 · KOL高频推荐</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Marhen.J</div><div class="bar-track"><div class="bar-fill bar-amber" style="width:70%"><span>韩系领跑 · Trinoma门店稳定</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Coach</div><div class="bar-track"><div class="bar-fill bar-amber" style="width:60%"><span>搜索热度53 · 入门轻奢稳定</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Charles & Keith</div><div class="bar-track"><div class="bar-fill bar-amber" style="width:55%"><span>年轻女性首选轻奢入门</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Secosana</div><div class="bar-track"><div class="bar-fill bar-blue" style="width:45%"><span>TikTok Shop 7日订单靠前</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">House of Little Bunny</div><div class="bar-track"><div class="bar-fill bar-blue" style="width:38%"><span>Kim Chiu带货 · 限量常断货</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Nike Elite / Hawk</div><div class="bar-track"><div class="bar-fill bar-green" style="width:35%"><span>运动包双线爆发 · 价格词密集</span></div></div></div>
+
+    <!-- Price bands -->
+    <div class="sub-label" style="margin-top:20px">价格带机会分析</div>
+    <div class="price-row">
+      <div class="price-band">
+        <div class="price-amount">₱150–₱800</div>
+        <div class="price-seg">大众基础款</div>
+        <div class="price-heat heat-warm">走量稳定</div>
+      </div>
+      <div class="price-band hot">
+        <div class="price-amount">₱800–₱2,000</div>
+        <div class="price-seg">中大众 · 最热区间</div>
+        <div class="price-heat heat-hot">最高竞争</div>
+      </div>
+      <div class="price-band hot">
+        <div class="price-amount">₱1,500–₱3,500</div>
+        <div class="price-seg">CLN / C&K 价位</div>
+        <div class="price-heat heat-hot">高搜索意图</div>
+      </div>
+      <div class="price-band">
+        <div class="price-amount">₱3,000–₱8,000</div>
+        <div class="price-seg">轻奢本土 · Lomafe 区间</div>
+        <div class="price-heat heat-warm">KOL驱动增长</div>
+      </div>
+      <div class="price-band">
+        <div class="price-amount">₱8,000+</div>
+        <div class="price-seg">奢侈品 / 设计师</div>
+        <div class="price-heat heat-cool">阶段性退潮</div>
+      </div>
+    </div>
+
+    <!-- KOL table -->
+    <div class="sub-label">KOL 推荐热度追踪（6月活跃状态）</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>KOL</th>
+            <th>层级</th>
+            <th>平台 / 粉丝</th>
+            <th>6月包包内容方向</th>
+            <th>带货力判断</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.instagram.com/iamhearte/" target="_blank" style="color:var(--blue);text-decoration:none">Heart Evangelista</a></td>
+            <td><span class="tier tier-a">A类</span></td>
+            <td>IG 16.5M</td>
+            <td>AW2026时装周同款包报道，EMV $334万（Lefty数据）</td>
+            <td>奢侈品/轻奢风向标，媒体引用率高</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.instagram.com/kryzzzie/" target="_blank" style="color:var(--blue);text-decoration:none">Kryz Uy</a> / <a href="https://www.instagram.com/laureenmuy/" target="_blank" style="color:var(--blue);text-decoration:none">Laureen Uy</a> / <a href="https://www.instagram.com/itscamilleco/" target="_blank" style="color:var(--blue);text-decoration:none">Camille Co</a></td>
+            <td><span class="tier tier-a">A类</span></td>
+            <td>各1M–2M IG</td>
+            <td>大容量tote、本土设计师包测评、妈妈通勤包内容</td>
+            <td>中高价位直接带货，受众购买力强</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.instagram.com/janinavela/" target="_blank" style="color:var(--blue);text-decoration:none">Janina Vela</a></td>
+            <td><span class="tier tier-b">B类</span></td>
+            <td>IG 600K+</td>
+            <td>职场crossbody、日常sling bag穿搭</td>
+            <td>职场女性转化率高</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.tiktok.com/@shwncrz" target="_blank" style="color:var(--blue);text-decoration:none">Shawn Cruz (@shwncrz)</a></td>
+            <td><span class="tier tier-b">B类</span></td>
+            <td>TikTok</td>
+            <td>Lomafe Fien / Leri / Velisse开箱，17.3K点赞，423条评论</td>
+            <td>轻奢本土品牌核心推手</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.tiktok.com/@isabelluche" target="_blank" style="color:var(--blue);text-decoration:none">Isabel Luche</a></td>
+            <td><span class="tier tier-b">B类</span></td>
+            <td>TikTok 2.2M</td>
+            <td>Cebu本地买家内容，覆盖地方城市受众</td>
+            <td>地方城市扩散效果强</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.tiktok.com/discover/cln-bags" target="_blank" style="color:var(--blue);text-decoration:none">#clnbags / #bagtok 素人圈</a></td>
+            <td><span class="tier tier-c">C类</span></td>
+            <td>TikTok话题页</td>
+            <td>CLN开箱、限量款"DM保留"、价格词长尾内容大量涌现</td>
+            <td>真实购买信号最强，冲动消费驱动</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       PART 3 · NEWS
+  ══════════════════════════════════ -->
+  <div class="section" id="part3">
+    <div class="sec-eyebrow">第三部分</div>
+    <div class="sec-title">最新资讯动态（电商 · 品牌 · 零售 · 网红）</div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--red-bg)">🛒</div>
+      <div>
+        <div class="news-tag">电商大促 · TikTok Shop</div>
+        <div class="news-title">TikTok Shop 6.6 Bonggang Birthday Sale 完成收官（6月1–6日）</div>
+        <div class="news-desc">菲律宾站上半年最大促销节点。平台官方将 Fashion & Shoes 列为核心推荐品类，叠加 School Bag 开学季和雨季防水包需求，直播补贴 + 满减券大规模发放，女包类目为本次大促受益最明显品类之一。菲律宾电商2026年整体规模预计达 $16.75 亿，同比持续增长。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://www.duoke.com/en/blog/article/411-2026-TikTok-Shop-Philippines-6-6-Bonggang-Birthday-Sale-Promotion-Guide" target="_blank">6.6大促完整指南 →</a>
+          <a class="news-link" href="https://shop.tiktok.com/ph/" target="_blank">TikTok Shop PH →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--amber-bg)">🔥</div>
+      <div>
+        <div class="news-tag">品牌动态 · 本土轻奢</div>
+        <div class="news-title">Lomafe 新款 Velisse 桶包 + Pli Pochette 在 TikTok 爆发扩散</div>
+        <div class="news-desc">菲律宾本土轻奢皮具品牌 Lomafe 以欧式皮具工艺 + 平价奢华为定位，由女性团队创立。最新开箱视频（@shwncrz）获 17.3K 点赞、423条评论。Velisse Savannah/Grisette 桶包和 Pli Pochette Saphir/Carmine 均被媒体多次推荐。实体快闪店开业期间促销引发排队（Tue–Sun 11AM–7PM）。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://www.tiktok.com/@shwncrz" target="_blank">@shwncrz TikTok →</a>
+          <a class="news-link" href="https://www.tiktok.com/discover/lomafe-bag-shop" target="_blank">Lomafe TikTok话题 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--red-bg)">⚡</div>
+      <div>
+        <div class="news-tag">品牌动态 · 快时尚</div>
+        <div class="news-title">Uniqlo 赠品活动引发"uniqlo free duffle bag"搜索词 Breakout 级爆发</div>
+        <div class="news-desc">Google Trends 菲律宾数据中，"uniqlo free duffle bag" 出现 Breakout（增幅 &gt;5000%），系 Uniqlo 购满赠品活动触发大量搜索。Uniqlo tote bag 和 sling bag 同步受益，TikTok 形成大量"平替推荐"内容，指向日系简约帆布 / 尼龙包的平替需求窗口。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://www.uniqlo.com/ph/en/" target="_blank">Uniqlo Philippines 官网 →</a>
+          <a class="news-link" href="https://www.tiktok.com/discover/viral-uniqlo-bag" target="_blank">Uniqlo bag TikTok话题 →</a>
+          <a class="news-link" href="https://trends.google.com/trends/explore?geo=PH&q=uniqlo+bag" target="_blank">Google Trends PH →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--blue-bg)">🏆</div>
+      <div>
+        <div class="news-tag">网红动态 · 时装周</div>
+        <div class="news-title">Heart Evangelista 成为 AW2026 APAC 时装周唯一上榜菲律宾博主</div>
+        <div class="news-desc">根据 influencer marketing 平台 Lefty 数据，Heart Evangelista 在 AW2026 时装周 APAC Top Key Voices 榜单中位列前十，是唯一上榜的菲律宾人，EMV 达 $334 万，互动率 5.4%。同榜包含 K-pop 明星 Mingyu、Hyunjin 等。Heart 在巴黎时装周的"bag of the day"内容对菲律宾奢侈品包需求具有显著引导作用。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://www.gmanetwork.com/news/lifestyle/shoppingandfashion/976166/heart-evangelista-apac-top-key-voices-fashion-week-2026/story/" target="_blank">GMA News 原文 →</a>
+          <a class="news-link" href="https://www.instagram.com/iamhearte/" target="_blank">Heart IG →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--green-bg)">🏪</div>
+      <div>
+        <div class="news-tag">零售动态 · 韩国品牌</div>
+        <div class="news-title">Marhen.J 菲律宾 Trinoma 实体店持续热门，韩系纯素皮革包圈层扩大</div>
+        <div class="news-desc">韩国品牌 Marhen.J 菲律宾官方实体店（SM Trinoma）是 TikTok 上"no gatekeeping"种草内容最集中的打卡地，博主多次表示"在这里花了好几小时选款式"。价格带 ₱2,500–₱6,000，覆盖升级型消费者，#marhenjphilippines 话题持续活跃。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://www.tiktok.com/discover/bag-recommendations-philippines" target="_blank">TikTok 菲律宾包包推荐话题 →</a>
+          <a class="news-link" href="https://www.instagram.com/explore/tags/marhenjphilippines/" target="_blank">#marhenjphilippines IG →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--purple-bg)">📊</div>
+      <div>
+        <div class="news-tag">行业报告 · Euromonitor</div>
+        <div class="news-title">菲律宾服装零售额达 PHP 7440 亿，电商渗透率加速提升</div>
+        <div class="news-desc">Euromonitor 最新报告显示，2025年菲律宾服装与鞋履零售额同比增长 8%，电商渠道已成关键增长引擎，移动端优先平台和数字钱包是核心驱动力。市场出现品牌极化：平价本土品牌（CLN / Secosana）和高端国际品牌（Coach / LV）双向受益，中间层承压。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://www.euromonitor.com/apparel-and-footwear-in-the-philippines/report" target="_blank">Euromonitor 报告摘要 →</a>
+          <a class="news-link" href="https://www.expertmarketresearch.com/reports/philippines-clothing-market" target="_blank">Expert Market Research →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--amber-bg)">🎒</div>
+      <div>
+        <div class="news-tag">趋势信号 · 功能包</div>
+        <div class="news-title">功能型包袋悄然崛起：lunch bag / insulated bag / go bag 集体上行</div>
+        <div class="news-desc">Google Trends 数据显示 lunch bag（+70%）、insulated bag（+60%）、go bag（+30%）同步上行，与奢侈品词群退热形成鲜明对比。Back-to-office + 通货敏感消费者寻求"实用奢华"替代是核心驱动。注：go bag 在菲律宾特指地震 / 台风应急包，需结合气候事件判断持续性。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://trends.google.com/trends/explore?geo=PH&q=lunch+bag" target="_blank">lunch bag Google Trends →</a>
+          <a class="news-link" href="https://shopee.ph/search?keyword=insulated+bag" target="_blank">Shopee PH 保温包搜索 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--blue-bg)">🏃</div>
+      <div>
+        <div class="news-tag">趋势信号 · 运动包</div>
+        <div class="news-title">Nike Elite bag (+90%) + Hawk bag (+80%) 运动包双线爆发</div>
+        <div class="news-desc">运动包品类本月出现罕见双线同步爆发，搜索词中"price""where to buy""v1 / v2"等购买意图词密集出现，说明消费者已进入主动决策阶段。跨境卖家可把握 Nike Elite 平替款机会（需标注版本兼容性），以及 Hawk bag 国内供给补位空间。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://trends.google.com/trends/explore?geo=PH&q=elite+bag" target="_blank">elite bag Google Trends →</a>
+          <a class="news-link" href="https://shopee.ph/search?keyword=elite+bag" target="_blank">Shopee PH 搜索 →</a>
+          <a class="news-link" href="https://shopee.ph/search?keyword=hawk+bag" target="_blank">Hawk bag Shopee →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <div class="news-icon" style="background:var(--red-bg)">🎀</div>
+      <div>
+        <div class="news-tag">社媒信号 · CLN</div>
+        <div class="news-title">CLN 红色系限量款库存告急，TikTok"DM保留"热潮持续</div>
+        <div class="news-desc">CLN Philippines 最新 red + cherry 色系在 TikTok 上出现大量"DM me now kasi halos sold na"（现在私信我已经快卖完了）类内容，限量供给制造了强烈的 FOMO 购买情绪。CLN Alliora、Freya tote、Leeza sling 等款式是主要涉及款型。价格带 ₱1,500–₱3,500，适合冲动购买场景。</div>
+        <div class="news-links">
+          <a class="news-link" href="https://www.tiktok.com/discover/cln-bags" target="_blank">CLN bags TikTok话题 →</a>
+          <a class="news-link" href="https://www.clnph.com/" target="_blank">CLN 官网 →</a>
+          <a class="news-link" href="https://shopee.ph/CLNph" target="_blank">CLN Shopee 官方店 →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Data note -->
+  <div class="data-note">
+    📌 <strong>数据说明：</strong>Google Trends 数字为相对搜索指数（0–100），非绝对搜索量。Breakout = 增幅超 5000%。品牌热度 / KOL 数据综合自 TikTok 公开内容、媒体报道及行业报告，不代表平台后台数据。本报告数据周期截至 2026年6月17日。
+    <br><br>
+    📚 <strong>参考媒体：</strong>
+    <a href="https://vogue.ph/fashion/" target="_blank" style="color:var(--blue)">Vogue Philippines</a> ·
+    <a href="https://www.preview.ph/fashion" target="_blank" style="color:var(--blue)">Preview.ph</a> ·
+    <a href="https://www.cosmo.ph/tag/bags" target="_blank" style="color:var(--blue)">Cosmo.ph Bags</a> ·
+    <a href="https://shopee.ph/blog" target="_blank" style="color:var(--blue)">Shopee PH Blog</a> ·
+    <a href="https://www.accio.com/business/trending-ph-2026-bag" target="_blank" style="color:var(--blue)">Accio PH 女包趋势</a>
+  </div>
+
+  <footer>
+    <p>菲律宾女包市场月度趋势报告 &nbsp;·&nbsp; June 2026 &nbsp;·&nbsp; 数据综合分析报告</p>
+    <p style="margin-top:6px">下一期更新：2026年7月 &nbsp;|&nbsp; 建议配合 <a href="https://trends.google.com/trends/explore?geo=PH&q=women+bag" target="_blank">Google Trends PH</a> CSV导出使用</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
